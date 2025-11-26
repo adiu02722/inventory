@@ -2,11 +2,11 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Header -->
-    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-lg p-8 mb-8">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-black rounded-xl shadow-lg p-8 mb-8">
         <div class="flex items-center justify-between">
             <div>
-                <h1 class="text-3xl font-bold mb-2">Laporan Stok & Mutasi Produk</h1>
-            <p class="text-white">Pantau pergerakan stok dan aktivitas produk secara detail</p>
+                <h1 class="text-black text-3xl font-bold mb-2">Laporan Stok & Mutasi Produk</h1>
+                <p class="text-black">Pantau pergerakan stok dan aktivitas produk secara detail</p>
             </div>
             <div class="hidden md:block">
                 <svg class="w-16 h-16 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -15,6 +15,54 @@
             </div>
         </div>
     </div>
+
+    <!-- History Mutasi -->
+    @if(isset($history) && $history->count() > 0)
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
+            <svg class="w-6 h-6 mr-3 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18"></path>
+            </svg>
+            History Mutasi
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b border-gray-200">
+                        <th class="text-left py-3 px-4 font-semibold text-gray-900">Tanggal</th>
+                        <th class="text-left py-3 px-4 font-semibold text-gray-900">Produk</th>
+                        <th class="text-left py-3 px-4 font-semibold text-gray-900">Tipe</th>
+                        <th class="text-left py-3 px-4 font-semibold text-gray-900">Qty</th>
+                        <th class="text-left py-3 px-4 font-semibold text-gray-900">Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach($history as $h)
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="py-4 px-4 text-sm text-gray-900">{{ $h->created_at->format('d/m/Y H:i') }}</td>
+                        <td class="py-4 px-4 text-sm font-medium text-gray-900">{{ $h->product->name ?? '-' }}</td>
+                        <td class="py-4 px-4 text-sm text-gray-800">
+                            @if($h->type === 'in')
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Masuk</span>
+                            @else
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Keluar</span>
+                            @endif
+                        </td>
+                        <td class="py-4 px-4">
+                            @if($h->type === 'in')
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">+{{ $h->qty }}</span>
+                            @else
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">-{{ $h->qty }}</span>
+                            @endif
+                        </td>
+                        <td class="py-4 px-4 text-sm text-gray-600">{{ $h->note ?: '-' }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @endif
 
     <!-- Filter Section -->
     <div class="bg-white rounded-xl shadow-lg p-6 mb-8">

@@ -20,7 +20,7 @@
 
             <div>
                 <label for="code" class="block text-sm font-medium text-gray-700">Kode Produk</label>
-                <input type="text" name="code" id="code" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" value="{{ old('code') }}" required>
+                <input type="text" name="code" id="code" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" value="{{ old('code', $code ?? '') }}" required>
                 @error('code')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -28,7 +28,7 @@
 
             <div>
                 <label for="barcode" class="block text-sm font-medium text-gray-700">Barcode</label>
-                <input type="text" name="barcode" id="barcode" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" value="{{ old('barcode') }}">
+                <input type="text" name="barcode" id="barcode" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" value="{{ old('barcode', $barcode ?? '') }}">
                 @error('barcode')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror

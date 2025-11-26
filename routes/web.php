@@ -51,6 +51,10 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('products', ProductController::class)->middleware('can:isAdmin');
     // Laporan untuk semua user
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+    // Scan QR for stock management
+    Route::get('products/scan', [ProductController::class, 'scan'])->name('products.scan');
+    Route::post('products/scan-barcode', [ProductController::class, 'scanBarcode'])->name('products.scan-barcode');
+    Route::post('products/process-scan', [ProductController::class, 'processScan'])->name('products.process-scan');
 });
 
 // Barcode routes - public for image display, protected for downloads
